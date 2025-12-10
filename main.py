@@ -8,14 +8,12 @@ def check_internet_connection():
     dns_servers = [
         ("8.8.8.8", 443),      # Google DNS
         ("8.8.4.4", 53),      # Google DNS Alternative
-        ("1.1.1.1", 53),      # Cloudflare DNS
-        ("1.0.0.1", 53),      # Cloudflare DNS Alternative
     ]
     
     # Versuche jeden DNS-Server, wenn einer funktioniert = verbunden
     for host, port in dns_servers:
         try:
-            socket.create_connection((host, port), timeout=3)
+            socket.create_connection((host, port), timeout=1)
             return True
         except OSError:
             continue
@@ -38,7 +36,7 @@ def main():
     print("WLAN Uptime Monitor gestartet...")
     print("Drücke Ctrl+C zum Beenden\n")
     
-    check_interval = 5  # Sekunden zwischen den Checks
+    check_interval = 1  # Sekunden zwischen den Checks
     last_status = None
     uptime_start = None
     downtime_start = None
